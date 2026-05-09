@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "ml_001",
+      "type": "machine_learning",
+      "difficulty": "easy",
+      "question": "什么是过拟合？如何避免过拟合？",
+      "answer": "过拟合是模型在训练数据上表现很好，但在新数据上表现差的现象。避免方法：1) 增加数据量 2) 使用正则化(L1/L2) 3) Dropout 4) 交叉验证 5) 简化模型",
+      "hints": ["从偏差-方差tradeoff角度思考", "考虑数据增强"],
+      "keywords": ["过拟合", "正则化", "Dropout", "交叉验证", "偏差方差"],
+      "follow_ups": ["L1和L2正则化的区别是什么？", "Dropout的原理是什么？"]
+    },
+    {
+      "id": "ml_002",
+      "type": "machine_learning",
+      "difficulty": "medium",
+      "question": "解释AUC-ROC曲线的含义",
+      "answer": "AUC是ROC曲线下的面积，取值0-1。AUC=0.5表示随机猜测，AUC=1表示完美分类。AUC越大表示分类器效果越好。它表示随机抽取一个正例和一个负例，分类器正确排序的概率。",
+      "hints": ["考虑所有正负例对", "与准确率的区别"],
+      "keywords": ["AUC", "ROC", "分类阈值", "TPR", "FPR"],
+      "follow_ups": ["如何绘制ROC曲线？", "AUC和准确率哪个更重要？"]
+    },
+    {
+      "id": "ml_003",
+      "type": "machine_learning",
+      "difficulty": "medium",
+      "question": "LSTM和GRU的区别是什么？",
+      "answer": "LSTM有3个门（遗忘门、输入门、输出门）和细胞状态。GRU有2个门（更新门、重置门），没有细胞状态。GRU参数量更少，训练更快；LSTM表达能力更强。",
+      "hints": ["从门控机制角度对比", "考虑参数量"],
+      "keywords": ["LSTM", "GRU", "门控", "细胞状态", "RNN"],
+      "follow_ups": ["Transformer相比LSTM有什么优势？", "什么场景适合用LSTM？"]
+    },
+    {
+      "id": "ml_004",
+      "type": "machine_learning",
+      "difficulty": "easy",
+      "question": "K-Means聚类算法的优缺点？",
+      "answer": "优点：1) 简单易实现 2) 收敛速度快 3) 可扩展性好。缺点：1) 需要预设K值 2) 对初始中心点敏感 3) 对异常值敏感 4) 只能发现球形簇。",
+      "hints": ["考虑距离度量", "考虑异常值处理"],
+      "keywords": ["K-Means", "聚类", "质心", "K值选择"],
+      "follow_ups": ["如何选择K值？", "K-Means和DBSCAN的区别？"]
+    },
+    {
+      "id": "ml_005",
+      "type": "machine_learning",
+      "difficulty": "hard",
+      "question": "BN(Batch Normalization)的作用和原理？",
+      "answer": "BN在每个batch上对特征进行标准化：减去均值、除以标准差。作用：1) 加速收敛 2) 缓解梯度消失 3) 允许更高学习率 4) 有轻微正则化效果。原理：通过可学习的γ和β参数恢复表达能力。",
+      "hints": ["考虑Internal Covariate Shift", "考虑梯度流动"],
+      "keywords": ["Batch Normalization", "标准化", "协变量偏移", "γβ参数"],
+      "follow_ups": ["BN在训练和推理时的区别？", "LN和BN的区别？"]
+    },
+    {
+      "id": "algo_001",
+      "type": "algorithm",
+      "difficulty": "easy",
+      "question": "两数之和（LeetCode 1）",
+      "answer": "使用哈希表存储已遍历的数和其索引。遍历数组，对于每个数target-num，检查哈希表中是否存在。时间复杂度O(n)，空间复杂度O(n)。",
+      "hints": ["考虑用字典", "一次遍历"],
+      "keywords": ["哈希表", "字典", "时间复杂度"],
+      "follow_ups": ["有没有空间复杂度O(1)的解法？", "扩展到三数之和？"]
+    },
+    {
+      "id": "algo_002",
+      "type": "algorithm",
+      "difficulty": "medium",
+      "question": "合并K个有序链表",
+      "answer": "方法1：分治法，两两合并，时间复杂度O(NlogK)。方法2：最小堆，弹出最小节点。方法3：归并排序思想。",
+      "hints": ["考虑堆的使用", "分治策略"],
+      "keywords": ["堆", "分治", "链表", "归并"],
+      "follow_ups": ["堆的时间复杂度是多少？", "如何优化空间复杂度？"]
+    },
+    {
+      "id": "sql_001",
+      "type": "sql",
+      "difficulty": "easy",
+      "question": "如何找出每个部门工资最高的前3名员工？",
+      "answer": "使用窗口函数ROW_NUMBER()或RANK()，按部门分区，按工资降序排列，然后筛选前3名。",
+      "hints": ["窗口函数", "PARTITION BY"],
+      "keywords": ["窗口函数", "ROW_NUMBER", "RANK", "PARTITION"],
+      "follow_ups": ["ROW_NUMBER和RANK的区别？", "如何处理并列的情况？"]
+    }
+  ]
+}
